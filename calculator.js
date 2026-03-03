@@ -193,15 +193,16 @@ startMoneyInput.addEventListener('input', () => {
   saveState();
 });
 
-function showAlert(message) {
+function showAlert(message, type) {
   const existing = document.querySelector('.chip-alert');
   if (existing) existing.remove();
+  const isSuccess = type === 'success';
   const el = document.createElement('div');
-  el.className = 'chip-alert';
+  el.className = 'chip-alert' + (isSuccess ? ' chip-alert--success' : '');
   el.innerHTML = `
-    <div class="chip-alert__icon">⚠️</div>
+    <div class="chip-alert__icon">${isSuccess ? '✓' : '⚠️'}</div>
     <div class="chip-alert__text">${message}</div>
-    <button class="chip-alert__close" aria-label="Закрыть предупреждение">&times;</button>
+    <button class="chip-alert__close" aria-label="Закрыть">&times;</button>
   `;
   el.querySelector('.chip-alert__close').addEventListener('click', () => el.remove());
   document.body.appendChild(el);
@@ -324,7 +325,7 @@ computeBtnEl.onclick = () => {
       try {
         if (navigator.clipboard?.writeText) {
           await navigator.clipboard.writeText(shareText);
-          showAlert('Текст расчёта скопирован в буфер обмена.');
+          showAlert('Текст расчёта скопирован в буфер обмена.', 'success');
         } else {
           throw new Error('no clipboard');
         }

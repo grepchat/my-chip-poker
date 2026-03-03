@@ -325,6 +325,17 @@ input[type="number"] {
   animation: chip-alert-in 0.18s ease-out;
 }
 
+.chip-alert.chip-alert--success {
+  background: #1a4d3e !important;
+  border: 1px solid rgba(80,200,120,0.5);
+  box-shadow: 0 8px 20px rgba(26,77,62,0.4);
+}
+
+.chip-alert.chip-alert--success .chip-alert__icon {
+  color: #50c878;
+  font-weight: 700;
+}
+
 .chip-alert__icon {
   font-size: 18px;
   line-height: 1;
